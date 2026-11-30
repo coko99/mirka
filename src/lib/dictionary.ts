@@ -5,20 +5,31 @@ const sr = {
   meta: {
     title: "MIRKA with love | Wearable art since 2017",
     description:
-      "Ručno heklani džemperi, torbe, kape i ski maske. Wearable art od 2017. Atelje u Kruševcu i Beogradu.",
+      "Ručno heklani džemperi, torbe, kape i ski maske. Wearable art od 2017. Atelje u Kruševcu.",
   },
   nav: {
     home: "Početna",
     collection: "Kolekcija",
+    bags: "Torbe",
+    sweaters: "Džemperi",
+    hats: "Kape",
+    slippers: "Papuče",
     about: "O nama",
+    faq: "FAQ",
     contact: "Kontakt",
     cart: "Korpa",
     menu: "Meni",
+    search: "Pretraga",
+    searchPlaceholder: "Traži komad...",
+    noResults: "Nema komada za tu pretragu.",
   },
   hero: {
     kicker: "01 — Brend",
     title: "Nit po nit,\nsa ljubavlju.",
     text: "Ručno heklani komadi majke i ćerke. Žive boje, naglašene teksture, unikatni kroj.",
+    beyond: "BEYOND ORDINARY.",
+    handmadeLine: "Unique pieces,\nthoughtfully handmade.",
+    discover: "DISCOVER THE COLLECTION.",
     openCollection: "Otvori kolekciju",
     brandStory: "Priča brenda →",
     wearColor: "Boja\nkoja se\nnosi.",
@@ -34,7 +45,7 @@ const sr = {
     "Heklano u Kruševcu",
     "Unikat",
     "Majka i ćerka",
-    "Beograd · Kruševac",
+    "Kruševac",
   ],
   home: {
     brandKicker: "01 / Brend",
@@ -52,6 +63,7 @@ const sr = {
     allColors: "Sve boje →",
     atelierKicker: "03 / Atelje",
     featuredTitle: "Izdvojeno sad.",
+    newestTitle: "Najnoviji proizvodi",
     wholeCollection: "Cela kolekcija",
     placesKicker: "04 / Mesta",
     placesTitle: "Probajte uživo.",
@@ -71,24 +83,22 @@ const sr = {
   },
   about: {
     kicker: "O nama",
-    title: "Wearable art.\nMajka i ćerka.",
-    p1: "MIRKA je nastala iz želje majke i ćerke da neguju srpsku kulturnu baštinu svojih predaka. U niti proizvoda utkana je ljubav žena koje su vekovima heklale i plele za svoje najmilije.",
-    p2: "Na Instagramu se to vidi odmah: žive boje, čupave teksture, ski maske, rafija, unikatni kardigani. Nije fast fashion — svaki komad je ručno heklan, često samo jedan na stanju.",
-    p3: "Od 2017. heklamo za žene koje stil grade unikatnim, održivim i etnički izrađenim komadima.",
-    unique: "Unikatno",
-    uniqueText: "Nakon prodaje, identičan se često više ne izrađuje.",
-    sustainable: "Održivo",
-    sustainableText: "Moher, pamuk, vuna, rafija — mekano na koži.",
-    heritage: "Nasleđe",
-    heritageText: "Heklanje kao porodični jezik, savremeni kroj.",
-    coverAlt: "MIRKA kolekcija",
+    title: "Majka i ćerka.",
+    p1: "MIRKA je nastala iz želje majke i ćerke da neguju srpsku kulturnu baštinu svojih pretkinja. U niti proizvoda utkana je ljubav žena koje su vekovima heklale i plele za svoje najmilije.",
+    p2: "Svaki komad nastaje pažljivo, kroz izbor materijala, tekstura i boja, uz posebnu pažnju posvećenu detaljima. Od ručno heklanih torbi do pletenih odevnih komada i zimskih aksesoara, stvaramo modele koji spajaju autentičan dizajn, funkcionalnost i lični pečat ručnog rada.",
+    p3: "Verujemo u lepotu jedinstvenosti, u predmete koji traju duže od jedne sezone i u vrednost onoga što je stvoreno rukama. Zato naši komadi nisu samo deo garderobe, već mali izraz individualnosti.",
+    closing1: "Stvoreno rukama. Vođeno kreativnošću.",
+    closing2: "Jedna porodična priča. Bezbroj jedinstvenih komada.",
     metaTitle: "O nama",
-    metaDescription: "MIRKA je wearable art brend majke i ćerke, od 2017.",
+    metaDescription:
+      "MIRKA je atelje majke i ćerke. Ručno heklane torbe, pleteni komadi i zimski aksesoari, od 2017.",
   },
   contact: {
     kicker: "Kontakt",
-    title: "Pišite.",
-    intro: "Najbrže nas hvata WhatsApp. Isti broj radi i na Viberu.",
+    title: "KONTAKT",
+    subtitle: "Pišite nam.",
+    intro:
+      "Za sva vaša pitanja u vezi sa proizvodima ili porudžbinama, tu smo da vam pomognemo.",
     phone: "Telefon",
     email: "Email",
     call: "Pozovi",
@@ -97,14 +107,12 @@ const sr = {
     name: "Ime i prezime",
     message: "Poruka",
     send: "Pošalji poruku",
-    thanks:
-      "Hvala, {name}. Poruka je stigla u atelje — možete je i poslati na WhatsApp.",
+    thanks: "Hvala, {name}. Poruka je stigla u atelje.",
     waFallback: "Imam pitanje o kolekciji.",
     waHello: "Zdravo, ja sam {name}.",
     mailSubject: "Poruka sa sajta MIRKA",
     metaTitle: "Kontakt",
-    metaDescription:
-      "Poručite, pitajte ili svratite u atelje u Kruševcu i Beogradu.",
+    metaDescription: "Poručite, pitajte ili svratite u atelje u Kruševcu.",
   },
   product: {
     handmade:
@@ -133,7 +141,7 @@ const sr = {
     note: "Napomena (veličina, boja, vreme preuzimanja...)",
     deliveryTitle: "Kako da vam dostavimo?",
     pickupKrusevac: "Lično preuzimanje — MIRKA atelje, Kruševac",
-    pickupBeograd: "Lično preuzimanje — Just Machine, Beograd",
+    pickupBeograd: "Lično preuzimanje — Beograd",
     courier: "Kurirska služba",
     courierHint: "Cenu dostave dogovaramo pre slanja.",
     shipping: "Dostava",
@@ -175,7 +183,48 @@ const sr = {
     close: "Zatvori",
   },
   footer: {
-    blurb: "Ručno heklani komadi. Majka i ćerka. Kruševac i Beograd.",
+    blurb: "Ručno heklani komadi. Majka i ćerka. Kruševac.",
+  },
+  faq: {
+    kicker: "Pitanja",
+    title: "Često pitanja.",
+    intro: "Ako ne nađete odgovor, pišite nam na WhatsApp ili preko kontakt forme.",
+    metaTitle: "FAQ",
+    metaDescription: "Naručivanje, dostava, unikat i održavanje MIRKA komada.",
+    items: [
+      {
+        q: "Kako da naručim?",
+        a: "Izaberite komad, dodajte ga u korpu i pošaljite porudžbinu. Možete i odmah da nam pišete na WhatsApp ili Viber.",
+      },
+      {
+        q: "Da li je svaki komad unikat?",
+        a: "Da. Svaki komad je ručno heklan, često samo jedan na stanju. Kad se proda, identičan se često više ne izrađuje.",
+      },
+      {
+        q: "Gde mogu da preuzmem porudžbinu?",
+        a: "Lično preuzimanje je u MIRKA ateljeu, Balkanska 26, Kruševac. Možemo i da pošaljemo kurirskom službom.",
+      },
+      {
+        q: "Šaljete li kurirskom službom?",
+        a: "Da. Cenu dostave dogovaramo pre slanja, u zavisnosti od grada i paketa.",
+      },
+      {
+        q: "Kako se plaća?",
+        a: "Plaćanje je po dogovoru — javimo se posle porudžbine zbog načina i termina.",
+      },
+      {
+        q: "Radite li po meri ili u drugoj boji?",
+        a: "Često da. Napišite veličinu, boju ili model u napomeni ili nam pišite — kažemo da li možemo i koliko traje izrada.",
+      },
+      {
+        q: "Kako da održavam heklani komad?",
+        a: "Ručno pranje u mlakoj vodi, bez oštrih deterdženata. Sušite na ravnoj podlozi, dalje od direktnog sunca i grejanja.",
+      },
+      {
+        q: "Mogu li da vratim komad?",
+        a: "Unikat se izrađuje i čuva pažljivo. Ako nešto nije u redu, javite nam odmah da nađemo rešenje.",
+      },
+    ],
   },
   filters: {
     categories: {
@@ -214,20 +263,31 @@ const en: typeof sr = {
   meta: {
     title: "MIRKA with love | Wearable art since 2017",
     description:
-      "Handmade crochet sweaters, bags, hats and ski masks. Wearable art since 2017. Ateliers in Kruševac and Belgrade.",
+      "Handmade crochet sweaters, bags, hats and ski masks. Wearable art since 2017. Atelier in Kruševac.",
   },
   nav: {
     home: "Home",
     collection: "Collection",
+    bags: "Bags",
+    sweaters: "Sweaters",
+    hats: "Hats",
+    slippers: "Slippers",
     about: "About",
+    faq: "FAQ",
     contact: "Contact",
     cart: "Bag",
     menu: "Menu",
+    search: "Search",
+    searchPlaceholder: "Search a piece...",
+    noResults: "No pieces match that search.",
   },
   hero: {
     kicker: "01 — Brand",
     title: "Stitch by stitch,\nwith love.",
     text: "Handmade crochet by a mother and daughter. Vivid color, rich texture, one-of-a-kind cut.",
+    beyond: "BEYOND ORDINARY.",
+    handmadeLine: "Unique pieces,\nthoughtfully handmade.",
+    discover: "DISCOVER THE COLLECTION.",
     openCollection: "Open the collection",
     brandStory: "Brand story →",
     wearColor: "Color\nyou can\nwear.",
@@ -243,7 +303,7 @@ const en: typeof sr = {
     "Crocheted in Kruševac",
     "One of a kind",
     "Mother and daughter",
-    "Belgrade · Kruševac",
+    "Kruševac",
   ],
   home: {
     brandKicker: "01 / Brand",
@@ -261,6 +321,7 @@ const en: typeof sr = {
     allColors: "All colors →",
     atelierKicker: "03 / Atelier",
     featuredTitle: "Available now.",
+    newestTitle: "Newest pieces",
     wholeCollection: "Full collection",
     placesKicker: "04 / Places",
     placesTitle: "Try it on in person.",
@@ -280,25 +341,22 @@ const en: typeof sr = {
   },
   about: {
     kicker: "About",
-    title: "Wearable art.\nMother and daughter.",
-    p1: "MIRKA was born from a mother and daughter's wish to keep the Serbian heritage of their ancestors. Love of women who crocheted and knitted for their closest is stitched into every thread.",
-    p2: "You see it on Instagram at once: vivid color, shaggy texture, ski masks, raffia, unique cardigans. This is not fast fashion — each piece is hand-crocheted, often only one in stock.",
-    p3: "Since 2017 we crochet for women who build style with unique, sustainable, ethnically made pieces.",
-    unique: "Unique",
-    uniqueText: "After it sells, the same piece is often never made again.",
-    sustainable: "Sustainable",
-    sustainableText: "Mohair, cotton, wool, raffia — soft on the skin.",
-    heritage: "Heritage",
-    heritageText: "Crochet as a family language, contemporary cut.",
-    coverAlt: "MIRKA collection",
+    title: "Mother and daughter.",
+    p1: "MIRKA was born from a mother and daughter's wish to nurture the Serbian cultural heritage of their foremothers. Woven into every thread is the love of women who, for centuries, crocheted and knitted for those dearest to them.",
+    p2: "Every piece is made with care, through the choice of materials, textures and colors, with special attention to detail. From hand-crocheted bags to knitted garments and winter accessories, we create pieces that bring together authentic design, function, and the personal mark of handmade work.",
+    p3: "We believe in the beauty of uniqueness, in objects that last longer than a season, and in the value of what is made by hand. That is why our pieces are not only part of a wardrobe, but a small expression of individuality.",
+    closing1: "Made by hand. Led by creativity.",
+    closing2: "One family story. Countless unique pieces.",
     metaTitle: "About",
     metaDescription:
-      "MIRKA is a wearable-art brand by a mother and daughter, since 2017.",
+      "MIRKA is a mother-and-daughter atelier. Handmade bags, knitwear and winter accessories, since 2017.",
   },
   contact: {
     kicker: "Contact",
-    title: "Write to us.",
-    intro: "WhatsApp is fastest. The same number works on Viber.",
+    title: "CONTACT",
+    subtitle: "Write to us.",
+    intro:
+      "For all your questions about products or orders, we are here to help.",
     phone: "Phone",
     email: "Email",
     call: "Call",
@@ -307,14 +365,12 @@ const en: typeof sr = {
     name: "Full name",
     message: "Message",
     send: "Send message",
-    thanks:
-      "Thank you, {name}. The message reached the atelier — you can also send it on WhatsApp.",
+    thanks: "Thank you, {name}. The message reached the atelier.",
     waFallback: "I have a question about the collection.",
     waHello: "Hello, this is {name}.",
     mailSubject: "Message from the MIRKA website",
     metaTitle: "Contact",
-    metaDescription:
-      "Order, ask, or visit the atelier in Kruševac and Belgrade.",
+    metaDescription: "Order, ask, or visit the atelier in Kruševac.",
   },
   product: {
     handmade:
@@ -343,7 +399,7 @@ const en: typeof sr = {
     note: "Note (size, color, pickup time...)",
     deliveryTitle: "How should we deliver it?",
     pickupKrusevac: "Pickup — MIRKA atelier, Kruševac",
-    pickupBeograd: "Pickup — Just Machine, Belgrade",
+    pickupBeograd: "Pickup — Belgrade",
     courier: "Courier",
     courierHint: "Shipping cost is arranged before we send.",
     shipping: "Shipping",
@@ -385,7 +441,48 @@ const en: typeof sr = {
     close: "Close",
   },
   footer: {
-    blurb: "Handmade crochet. Mother and daughter. Kruševac and Belgrade.",
+    blurb: "Handmade crochet. Mother and daughter. Kruševac.",
+  },
+  faq: {
+    kicker: "Questions",
+    title: "Frequently asked.",
+    intro: "If you don’t find the answer, write to us on WhatsApp or through the contact form.",
+    metaTitle: "FAQ",
+    metaDescription: "Ordering, delivery, one-offs and care for MIRKA pieces.",
+    items: [
+      {
+        q: "How do I order?",
+        a: "Pick a piece, add it to the bag and send the order. You can also message us straight away on WhatsApp or Viber.",
+      },
+      {
+        q: "Is every piece one of a kind?",
+        a: "Yes. Every piece is hand-crocheted, often only one in stock. After it sells, the same piece is often never made again.",
+      },
+      {
+        q: "Where can I pick up an order?",
+        a: "Pickup is at the MIRKA atelier, Balkanska 26, Kruševac. We can also send by courier.",
+      },
+      {
+        q: "Do you ship by courier?",
+        a: "Yes. Shipping cost is arranged before we send, depending on the city and the parcel.",
+      },
+      {
+        q: "How do I pay?",
+        a: "Payment is by arrangement — we write or call after the order about the method and timing.",
+      },
+      {
+        q: "Do you make custom sizes or colors?",
+        a: "Often yes. Write the size, color or model in the note or message us — we’ll say if we can and how long it takes.",
+      },
+      {
+        q: "How should I care for a crochet piece?",
+        a: "Hand wash in lukewarm water, no harsh detergent. Dry flat, away from direct sun and heat.",
+      },
+      {
+        q: "Can I return a piece?",
+        a: "Each one-off is made and kept with care. If something is wrong, tell us right away and we’ll find a solution.",
+      },
+    ],
   },
   filters: {
     categories: {

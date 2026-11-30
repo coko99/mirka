@@ -3,6 +3,8 @@ import type { Locale } from "@/lib/i18n";
 
 export type Category = "torbe" | "odeca" | "kape" | "papuce" | "suknje" | "ostalo";
 
+export type ShopFilter = Category | "sve" | "kape-papuce";
+
 export type PriceId = "do6" | "6-10" | "10-13" | "13plus";
 
 export type ColorId =
@@ -42,6 +44,26 @@ export type Product = RawProduct & {
 };
 
 const FEATURED_NAMES: Record<string, string> = {
+  "bambi-clutch-torba-od-vestackog-krzna-torba-sa-bambi-uzorkom-clutch-zimska-tasna":
+    "Bambi clutch",
+  "cowhide-clutch-torba-od-vestackog-krzna-torba-sa-cowhide-uzorkom-clutch-zimska-tasna":
+    "Cowhide clutch",
+  "zebra-clutch-torba-od-vestackog-krzna-torba-sa-zebra-uzorkom-clutch-zimska-tasna":
+    "Zebra clutch",
+  "crna-heklana-torba-sa-masivnim-heklanim-cvetovima-velika-handmade-torba-crne-boje-heklana-torba-sa-cvetovima":
+    "Crna torba sa cvetovima",
+  "granny-square-zenska-fantomka-zenska-zimska-heklana-kapa-zenska-pletena-fantomka":
+    "Granny Square fantomka",
+  "bordo-dzemper-sa-pletenicama-zenski-zimski-dzemper-sa-pletenicama":
+    "Bordo džemper sa pletenicama",
+  "velika-handmade-torba-sa-uzorkom-handmade-tasna-sa-ruckama-rucno-radena-torba":
+    "Velika torba sa uzorkom",
+  "heklana-torba-u-krem-i-braon-boji-pletena-torba-sa-okruglom-ruckom-handmade-torba-od-vestacke-koze":
+    "Krem-braon torba",
+  "dzemper-sa-jesenjim-motivima-heklani-kardigan-sa-motivima-jeseni-sareni-pleteni-zenski-kardigan":
+    "Kardigan sa jesenjim motivima",
+  "heklana-jesenja-torba-pletena-torba-sa-jesenjim-motivima-heklana-tasna-sa-ruckom":
+    "Heklana jesenja torba",
   "zenske-letnje-heklane-papuce-pletene-papuce-za-leto-sa-heklanim-cvetom":
     "Letnje papuče sa cvetom",
   "heklana-kapa-pletena-letnja-kapa-mrezasta-kapa-za-leto": "Letnja mrežasta kapa",
@@ -93,6 +115,26 @@ const FEATURED_NAMES: Record<string, string> = {
 };
 
 const FEATURED_NAMES_EN: Record<string, string> = {
+  "bambi-clutch-torba-od-vestackog-krzna-torba-sa-bambi-uzorkom-clutch-zimska-tasna":
+    "Bambi clutch",
+  "cowhide-clutch-torba-od-vestackog-krzna-torba-sa-cowhide-uzorkom-clutch-zimska-tasna":
+    "Cowhide clutch",
+  "zebra-clutch-torba-od-vestackog-krzna-torba-sa-zebra-uzorkom-clutch-zimska-tasna":
+    "Zebra clutch",
+  "crna-heklana-torba-sa-masivnim-heklanim-cvetovima-velika-handmade-torba-crne-boje-heklana-torba-sa-cvetovima":
+    "Black bag with flowers",
+  "granny-square-zenska-fantomka-zenska-zimska-heklana-kapa-zenska-pletena-fantomka":
+    "Granny Square balaclava",
+  "bordo-dzemper-sa-pletenicama-zenski-zimski-dzemper-sa-pletenicama":
+    "Burgundy cable sweater",
+  "velika-handmade-torba-sa-uzorkom-handmade-tasna-sa-ruckama-rucno-radena-torba":
+    "Large patterned bag",
+  "heklana-torba-u-krem-i-braon-boji-pletena-torba-sa-okruglom-ruckom-handmade-torba-od-vestacke-koze":
+    "Cream and brown bag",
+  "dzemper-sa-jesenjim-motivima-heklani-kardigan-sa-motivima-jeseni-sareni-pleteni-zenski-kardigan":
+    "Autumn motif cardigan",
+  "heklana-jesenja-torba-pletena-torba-sa-jesenjim-motivima-heklana-tasna-sa-ruckom":
+    "Autumn crochet bag",
   "zenske-letnje-heklane-papuce-pletene-papuce-za-leto-sa-heklanim-cvetom":
     "Summer slippers with a flower",
   "heklana-kapa-pletena-letnja-kapa-mrezasta-kapa-za-leto": "Summer mesh hat",
@@ -302,6 +344,13 @@ export function featuredFrom(list: Product[]) {
     .filter((product): product is Product => Boolean(product));
 }
 
+export function showcaseFrom(list: Product[], limit: number) {
+  const featured = featuredFrom(list);
+  const seen = new Set(featured.map((product) => product.id));
+  const rest = list.filter((product) => !seen.has(product.id));
+  return [...featured, ...rest].slice(0, limit);
+}
+
 const flaggedFeatured = products.filter((product) => product.featured);
 
 export const featuredProducts = featuredFrom(products);
@@ -314,16 +363,23 @@ export function inPriceRange(product: Product, price: PriceId | "sve") {
   return value >= range.min && value <= range.max;
 }
 
+export function matchesCategory(product: Product, category: ShopFilter) {
+  if (category === "sve") return true;
+  if (category === "kape-papuce") {
+    return product.category === "kape" || product.category === "papuce";
+  }
+  return product.category === category;
+}
+
 export function filterProducts(
-  category: Category | "sve",
+  category: ShopFilter,
   color: ColorId | "sve" = "sve",
   price: PriceId | "sve" = "sve",
   list: Product[] = products,
 ) {
   return list.filter((product) => {
-    const byCategory = category === "sve" || product.category === category;
     const byColor = color === "sve" || product.colors.includes(color);
-    return byCategory && byColor && inPriceRange(product, price);
+    return matchesCategory(product, category) && byColor && inPriceRange(product, price);
   });
 }
 

@@ -1,17 +1,20 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { BrandLogo } from "@/components/BrandLogo";
+import { SearchPanel } from "@/components/SearchPanel";
 import { useI18n } from "@/components/LocaleProvider";
 import { useCart } from "@/lib/cart";
 import { stripLocale } from "@/lib/i18n";
 
 export function Header() {
-  const [open, setOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [ready, setReady] = useState(false);
   const pathname = usePathname() ?? "/";
+  const router = useRouter();
   const path = stripLocale(pathname);
   const { count } = useCart();
   const { locale, dict, href, switchHref } = useI18n();
@@ -20,138 +23,136 @@ export function Header() {
     setReady(true);
   }, []);
 
+  useEffect(() => {
+    setMenuOpen(false);
+    setSearchOpen(false);
+  }, [pathname]);
+
   const cartCount = ready ? count : 0;
-  const isHome = path === "/";
   const links = [
     { href: "/", label: dict.nav.home },
-    { href: "/kolekcija", label: dict.nav.collection },
+    { href: "/kolekcija?k=torbe", label: dict.nav.bags },
+    { href: "/kolekcija?k=odeca", label: dict.nav.sweaters },
+    { href: "/kolekcija?k=kape", label: dict.nav.hats },
+    { href: "/kolekcija?k=papuce", label: dict.nav.slippers },
     { href: "/o-nama", label: dict.nav.about },
     { href: "/kontakt", label: dict.nav.contact },
   ];
 
   return (
-    <header
-      className={`top-0 z-40 ${
-        isHome
-          ? "absolute inset-x-0 text-cream"
-          : "sticky border-b border-ink/8 bg-cream/80 text-ink backdrop-blur-xl"
-      }`}
-    >
-      <div className="mx-auto flex max-w-[1400px] items-center justify-between px-5 py-4 md:px-10">
-        <Link href={href("/")} className="flex items-center gap-3" onClick={() => setOpen(false)}>
-          <Image
-            src="/brand/logo.png"
-            alt="MIRKA with love"
-            width={44}
-            height={44}
-            className="size-10 object-cover md:size-11"
-            priority
-          />
-          <span className="leading-none">
-            <span className="block font-serif text-[1.35rem] tracking-[0.08em]">
-              MIRKA
-            </span>
-            <span className="block text-[10px] tracking-[0.28em] uppercase opacity-60">
-              with love
-            </span>
+    <header className="sticky top-0 z-40 bg-cream text-ink">
+      <div className="relative mx-auto flex max-w-[1400px] items-center justify-between px-4 py-3 md:px-8">
+        <button
+          type="button"
+          aria-label={dict.nav.menu}
+          aria-expanded={menuOpen}
+          onClick={() => {
+            setMenuOpen((value) => !value);
+            setSearchOpen(false);
+          }}
+          className="grid size-10 place-items-center"
+        >
+          <span className="flex w-5 flex-col gap-1.5">
+            <span className="block h-px w-full bg-ink" />
+            <span className="block h-px w-full bg-ink" />
+            <span className="block h-px w-full bg-ink" />
           </span>
+        </button>
+
+        <Link
+          href={href("/")}
+          className="absolute left-1/2 -translate-x-1/2"
+          onClick={() => {
+            setMenuOpen(false);
+            setSearchOpen(false);
+          }}
+        >
+          <BrandLogo priority className="h-9 w-auto md:h-11" />
         </Link>
 
-        <nav className="hidden items-center gap-8 text-[13px] md:flex">
-          {links.map((link) => {
-            const active =
-              link.href === "/" ? path === "/" : path.startsWith(link.href);
-            return (
-              <Link
-                key={link.href}
-                href={href(link.href)}
-                className={
-                  active
-                    ? isHome
-                      ? "text-blush"
-                      : "text-rose"
-                    : isHome
-                      ? "text-cream/75 hover:text-cream"
-                      : "text-ink/70 hover:text-ink"
-                }
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-          <Link
-            href={switchHref(locale === "sr" ? "en" : "sr")}
-            className={isHome ? "text-cream/75 hover:text-cream" : "text-ink/70 hover:text-ink"}
-            hrefLang={locale === "sr" ? "en" : "sr"}
-          >
-            {locale === "sr" ? "EN" : "SR"}
-          </Link>
-          <Link
-            href={href("/korpa")}
-            className="relative grid size-10 place-items-center"
-            aria-label={dict.nav.cart}
-          >
-            <BagIcon />
-            {cartCount > 0 ? (
-              <span className="absolute top-0.5 right-0.5 grid size-4 place-items-center rounded-full bg-rose text-[9px] text-white">
-                {cartCount}
-              </span>
-            ) : null}
-          </Link>
-        </nav>
-
-        <div className="flex items-center gap-3 md:hidden">
-          <Link
-            href={switchHref(locale === "sr" ? "en" : "sr")}
-            className="text-[12px]"
-          >
-            {locale === "sr" ? "EN" : "SR"}
-          </Link>
-          <Link
-            href={href("/korpa")}
-            className="relative grid size-10 place-items-center"
-            aria-label={dict.nav.cart}
-          >
-            <BagIcon />
-            {cartCount > 0 ? (
-              <span className="absolute top-0.5 right-0.5 grid size-4 place-items-center rounded-full bg-rose text-[9px] text-white">
-                {cartCount}
-              </span>
-            ) : null}
-          </Link>
+        <div className="flex items-center gap-1 md:gap-2">
           <button
             type="button"
-            aria-label={dict.nav.menu}
-            onClick={() => setOpen((value) => !value)}
+            aria-label={dict.nav.search}
+            onClick={() => {
+              setSearchOpen((value) => !value);
+              setMenuOpen(false);
+            }}
             className="grid size-10 place-items-center"
           >
-            <span className="flex w-5 flex-col gap-1.5">
-              <span className={`block h-px w-full ${isHome ? "bg-cream" : "bg-ink"}`} />
-              <span className={`block h-px w-full ${isHome ? "bg-cream" : "bg-ink"}`} />
-            </span>
+            <SearchIcon />
           </button>
+          <Link
+            href={href("/korpa")}
+            className="relative grid size-10 place-items-center"
+            aria-label={dict.nav.cart}
+          >
+            <BagIcon />
+            {cartCount > 0 ? (
+              <span className="absolute top-0.5 right-0.5 grid size-4 place-items-center rounded-full bg-rose text-[9px] text-white">
+                {cartCount}
+              </span>
+            ) : null}
+          </Link>
+          <div className="flex items-center gap-1 px-1 text-[11px] tracking-[0.12em]">
+            <Link
+              href={switchHref("sr")}
+              hrefLang="sr"
+              className={locale === "sr" ? "text-ink" : "text-ink/40 hover:text-ink"}
+            >
+              SR
+            </Link>
+            <span className="text-ink/25">/</span>
+            <Link
+              href={switchHref("en")}
+              hrefLang="en"
+              className={locale === "en" ? "text-ink" : "text-ink/40 hover:text-ink"}
+            >
+              EN
+            </Link>
+          </div>
         </div>
       </div>
 
-      {open ? (
-        <nav
-          className={`flex flex-col gap-4 border-t px-5 py-6 md:hidden ${
-            isHome ? "border-white/10 bg-ink/90" : "border-ink/8 bg-cream"
-          }`}
-        >
-          {links.map((link) => (
+      <nav
+        className={`flex-col gap-4 border-t border-ink/8 bg-cream px-5 py-6 md:px-8 ${
+          menuOpen ? "flex" : "hidden"
+        }`}
+      >
+        {links.map((link) => {
+          const [linkPath] = link.href.split("?");
+          const active =
+            linkPath === "/"
+              ? path === "/"
+              : !link.href.includes("?") && path.startsWith(linkPath);
+          return (
             <Link
               key={link.href}
               href={href(link.href)}
-              onClick={() => setOpen(false)}
-              className="font-serif text-3xl"
+              onClick={(event) => {
+                event.preventDefault();
+                router.push(href(link.href));
+                setMenuOpen(false);
+              }}
+              className={`font-serif text-3xl ${active ? "text-rose" : ""}`}
             >
               {link.label}
             </Link>
-          ))}
-        </nav>
-      ) : null}
+          );
+        })}
+      </nav>
+
+      {searchOpen ? <SearchPanel onClose={() => setSearchOpen(false)} /> : null}
     </header>
+  );
+}
+
+function SearchIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M16 16.5 20 20.5" stroke="currentColor" strokeWidth="1.4" />
+    </svg>
   );
 }
 

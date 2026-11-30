@@ -32,12 +32,12 @@ export default async function ContactPage({
     <section className="px-5 py-16 md:px-10 md:py-24">
       <div className="mx-auto grid max-w-[1400px] gap-16 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <p className="text-[11px] tracking-[0.32em] text-muted uppercase">
-            {dict.contact.kicker}
-          </p>
-          <h1 className="mt-3 font-serif text-6xl leading-none md:text-8xl">
+          <h1 className="font-serif text-6xl leading-none tracking-[0.06em] uppercase md:text-8xl">
             {dict.contact.title}
           </h1>
+          <p className="mt-6 font-serif text-3xl md:text-4xl">
+            {dict.contact.subtitle}
+          </p>
           <p className="mt-5 text-ink/65">{dict.contact.intro}</p>
 
           <div className="mt-10 space-y-6">
@@ -73,9 +73,6 @@ export default async function ContactPage({
               className="btn-solid"
             >
               WhatsApp
-            </a>
-            <a href={site.viber} className="btn-line">
-              Viber
             </a>
             <a href={`tel:${site.phoneTel}`} className="btn-line">
               {dict.contact.call}

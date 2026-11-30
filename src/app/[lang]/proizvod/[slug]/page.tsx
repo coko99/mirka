@@ -70,7 +70,8 @@ export default async function ProductPage({
           </h1>
           <p className="mt-5 text-xl tabular-nums">{product.priceLabel}</p>
           <p className="mt-6 leading-relaxed text-ink/65">
-            {lang === "en" ? name : product.fullName}. {dict.product.handmade}
+            {lang === "en" ? name : product.fullName.replace(/[.!?]\s*$/, "")}.{" "}
+            {dict.product.handmade}
           </p>
           <div className="mt-10">
             <ProductActions slug={product.slug} name={name} />

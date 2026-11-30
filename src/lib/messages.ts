@@ -69,9 +69,10 @@ export async function createMessage(input: {
 }) {
   const name = input.name.trim();
   const email = input.email.trim();
+  const phone = input.phone.trim();
   const message = input.message.trim();
-  if (name.length < 2 || !email.includes("@") || message.length < 3) {
-    throw new Error("Popunite ime, email i poruku.");
+  if (name.length < 2 || message.length < 3 || phone.length < 6) {
+    throw new Error("Popunite ime, telefon i poruku.");
   }
 
   const entry: SiteMessage = {
@@ -79,7 +80,7 @@ export async function createMessage(input: {
     createdAt: new Date().toISOString(),
     name,
     email,
-    phone: input.phone.trim(),
+    phone,
     message,
     read: false,
   };

@@ -3,9 +3,9 @@ import { notFound } from "next/navigation";
 import { ProductGrid } from "@/components/ProductGrid";
 import { getDictionary } from "@/lib/dictionary";
 import { isLocale } from "@/lib/i18n";
-import { colorFilters, priceFilters, type Category, type ColorId, type PriceId } from "@/lib/products";
+import { colorFilters, priceFilters, type ColorId, type PriceId, type ShopFilter } from "@/lib/products";
 
-const allowed = ["sve", "torbe", "odeca", "kape", "papuce", "suknje"] as const;
+const allowed = ["sve", "torbe", "odeca", "kape", "papuce", "suknje", "kape-papuce"] as const;
 
 export async function generateMetadata({
   params,
@@ -34,7 +34,7 @@ export default async function KolekcijaPage({
   const query = await searchParams;
 
   const category = allowed.includes(query.k as (typeof allowed)[number])
-    ? (query.k as Category | "sve")
+    ? (query.k as ShopFilter)
     : "sve";
   const color = colorFilters.some((item) => item.id === query.boja)
     ? (query.boja as ColorId)
@@ -55,6 +55,7 @@ export default async function KolekcijaPage({
         <p className="mt-5 max-w-lg text-ink/65">{dict.collection.intro}</p>
         <div className="mt-12">
           <ProductGrid
+            key={`${category}-${color}-${price}`}
             mode="all"
             initialCategory={category}
             initialColor={color}

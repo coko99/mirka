@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Cormorant_Garamond, Outfit } from "next/font/google";
+import { Cormorant_Garamond, Great_Vibes, Outfit } from "next/font/google";
 import { cookies, headers } from "next/headers";
 import { ComingSoon } from "@/components/ComingSoon";
 import { getDictionary } from "@/lib/dictionary";
@@ -18,6 +18,12 @@ const outfit = Outfit({
   subsets: ["latin", "latin-ext"],
   weight: ["300", "400", "500", "600"],
   variable: "--font-outfit",
+});
+
+const script = Great_Vibes({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-great-vibes",
 });
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -56,7 +62,7 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className={`${cormorant.variable} ${outfit.variable} h-full antialiased`}
+      className={`${cormorant.variable} ${outfit.variable} ${script.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col font-sans">{body}</body>
     </html>

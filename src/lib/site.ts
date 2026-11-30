@@ -13,10 +13,6 @@ export const site = {
       name: "MIRKA atelje",
       address: "Balkanska 26, Kruševac",
     },
-    {
-      name: "Just Machine",
-      address: "Kneginje Zorke 81, Beograd",
-    },
   ],
 };
 

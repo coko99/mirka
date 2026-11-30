@@ -6,36 +6,24 @@ import { site } from "@/lib/site";
 
 export function Footer() {
   const { dict, href } = useI18n();
+  const links = [
+    { href: "/", label: dict.nav.home },
+    { href: "/kolekcija", label: dict.nav.collection },
+    { href: "/o-nama", label: dict.nav.about },
+    { href: "/pitanja", label: dict.nav.faq },
+    { href: "/kontakt", label: dict.nav.contact },
+  ];
 
   return (
     <footer className="bg-ink text-cream">
-      <div className="mx-auto max-w-[1400px] px-5 py-16 md:px-10">
-        <p className="font-serif text-[18vw] leading-none tracking-tight md:text-[9rem]">
-          MIRKA
-        </p>
-        <div className="mt-10 grid gap-10 border-t border-white/10 pt-10 md:grid-cols-4">
-          <div>
-            <p className="text-[11px] tracking-[0.22em] text-blush/70 uppercase">
-              {site.tagline}
-            </p>
-            <p className="mt-3 max-w-xs text-sm text-cream/55">{dict.footer.blurb}</p>
-          </div>
+      <div className="mx-auto max-w-[1400px] px-5 py-14 md:px-10">
+        <div className="grid gap-10 md:grid-cols-3">
           <div className="flex flex-col gap-2 text-sm">
-            <Link href={href("/")} className="hover:text-blush">
-              {dict.nav.home}
-            </Link>
-            <Link href={href("/kolekcija")} className="hover:text-blush">
-              {dict.nav.collection}
-            </Link>
-            <Link href={href("/o-nama")} className="hover:text-blush">
-              {dict.nav.about}
-            </Link>
-            <Link href={href("/kontakt")} className="hover:text-blush">
-              {dict.nav.contact}
-            </Link>
-            <Link href={href("/korpa")} className="hover:text-blush">
-              {dict.nav.cart}
-            </Link>
+            {links.map((link) => (
+              <Link key={link.href} href={href(link.href)} className="hover:text-blush">
+                {link.label}
+              </Link>
+            ))}
           </div>
           <div className="space-y-3 text-sm text-cream/60">
             {site.shops.map((shop) => (

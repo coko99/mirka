@@ -15,14 +15,14 @@ export function ProductCard({ product }: { product: Product }) {
 
   return (
     <article className="group">
-      <div className="relative aspect-[4/5] overflow-hidden bg-paper">
+      <div className="relative aspect-square overflow-hidden bg-paper">
         <Link href={href(`/proizvod/${product.slug}`)} className="absolute inset-0">
           <Image
             src={product.image}
             alt={name}
             fill
-            sizes="(max-width: 768px) 100vw, 25vw"
-            className="object-contain p-5 transition duration-700 group-hover:scale-[1.06]"
+            sizes="(max-width: 768px) 50vw, 25vw"
+            className="object-contain p-3 transition duration-700 group-hover:scale-[1.04] md:p-4"
           />
         </Link>
         <button
@@ -32,37 +32,39 @@ export function ProductCard({ product }: { product: Product }) {
             setAdded(true);
             window.setTimeout(() => setAdded(false), 1600);
           }}
-          className="absolute inset-x-3 bottom-3 z-10 bg-ink/90 py-3 text-[10px] tracking-[0.2em] text-cream uppercase opacity-100 transition md:translate-y-2 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100"
+          className="absolute inset-x-2 bottom-2 z-10 hidden bg-ink/90 py-2 text-[10px] tracking-[0.2em] text-cream uppercase opacity-0 transition md:block md:group-hover:opacity-100"
         >
           {added ? dict.product.added : dict.product.add}
         </button>
       </div>
-      <div className="mt-4 flex items-start justify-between gap-3">
-        <div>
-          <Link
-            href={href(`/proizvod/${product.slug}`)}
-            className="font-serif text-xl leading-snug md:text-[1.35rem]"
-          >
-            {name}
-          </Link>
-          <p className="mt-1 text-[11px] tracking-[0.16em] text-muted uppercase">
-            {dict.filters.categories[product.category]}
-          </p>
-          <div className="mt-2 flex gap-1.5">
+      <div className="mt-3">
+        <Link
+          href={href(`/proizvod/${product.slug}`)}
+          className="font-serif text-[1.05rem] leading-snug md:text-xl"
+        >
+          {name}
+        </Link>
+        <p className="mt-1 text-[10px] tracking-[0.16em] text-muted uppercase">
+          {dict.filters.categories[product.category]}
+        </p>
+        <div className="mt-2 flex items-center justify-between gap-2">
+          <div className="flex gap-1">
             {product.colors.map((color) => {
               const swatch = colorFilters.find((item) => item.id === color);
               return (
                 <span
                   key={color}
                   title={dict.filters.colors[color]}
-                  className="size-2.5 ring-1 ring-ink/15"
+                  className="size-2 ring-1 ring-ink/15"
                   style={{ background: swatch?.hex }}
                 />
               );
             })}
           </div>
+          <p className="shrink-0 text-xs tabular-nums md:text-sm">
+            {product.priceLabel}
+          </p>
         </div>
-        <p className="shrink-0 text-sm tabular-nums">{product.priceLabel}</p>
       </div>
     </article>
   );

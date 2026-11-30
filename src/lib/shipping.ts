@@ -22,7 +22,7 @@ export function deliveryLabel(method: DeliveryMethod) {
     return "Lično preuzimanje — MIRKA atelje, Balkanska 26, Kruševac";
   }
   if (method === "pickup_beograd") {
-    return "Lično preuzimanje — Just Machine, Kneginje Zorke 81, Beograd";
+    return "Lično preuzimanje — Beograd";
   }
   return "Kurirska služba";
 }

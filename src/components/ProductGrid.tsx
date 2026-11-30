@@ -10,9 +10,9 @@ import {
   featuredFrom,
   filterProducts,
   priceFilters,
-  type Category,
   type ColorId,
   type PriceId,
+  type ShopFilter,
 } from "@/lib/products";
 
 export function ProductGrid({
@@ -22,13 +22,13 @@ export function ProductGrid({
   initialPrice = "sve",
 }: {
   mode?: "featured" | "all";
-  initialCategory?: Category | "sve";
+  initialCategory?: ShopFilter;
   initialColor?: ColorId | "sve";
   initialPrice?: PriceId | "sve";
 }) {
   const { dict } = useI18n();
   const products = useCatalog();
-  const [active, setActive] = useState<Category | "sve">(initialCategory);
+  const [active, setActive] = useState<ShopFilter>(initialCategory);
   const [color, setColor] = useState<ColorId | "sve">(initialColor);
   const [price, setPrice] = useState<PriceId | "sve">(initialPrice);
 
@@ -132,7 +132,7 @@ export function ProductGrid({
         {list.length} {dict.collection.pieces}
       </p>
 
-      <div className="mt-8 grid gap-x-4 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-3 md:gap-x-5 md:gap-y-12 lg:grid-cols-4">
         {list.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}

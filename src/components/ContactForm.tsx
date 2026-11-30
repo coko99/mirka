@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { sendShopMessage } from "@/app/admin/actions";
 import { useI18n } from "@/components/LocaleProvider";
-import { site, whatsappHref } from "@/lib/site";
 
 export function ContactForm() {
   const { dict } = useI18n();
@@ -12,7 +11,6 @@ export function ContactForm() {
   const [saving, setSaving] = useState(false);
   const [form, setForm] = useState({
     name: "",
-    email: "",
     phone: "",
     message: "",
   });
@@ -29,7 +27,7 @@ export function ContactForm() {
         setError("");
         setSaving(true);
         try {
-          await sendShopMessage(form);
+          await sendShopMessage({ ...form, email: "" });
           setSent(true);
         } catch (err) {
           setError(
@@ -52,18 +50,9 @@ export function ContactForm() {
         />
       </label>
       <label className="block text-sm">
-        {dict.contact.email}
-        <input
-          required
-          type="email"
-          value={form.email}
-          onChange={(event) => update("email", event.target.value)}
-          className="mt-1 w-full border border-ink/10 bg-white px-4 py-3 outline-none focus:border-ink"
-        />
-      </label>
-      <label className="block text-sm">
         {dict.contact.phone}
         <input
+          required
           value={form.phone}
           onChange={(event) => update("phone", event.target.value)}
           className="mt-1 w-full border border-ink/10 bg-white px-4 py-3 outline-none focus:border-ink"
@@ -90,27 +79,9 @@ export function ContactForm() {
         </p>
       ) : null}
 
-      <div className="flex flex-wrap gap-3">
-        <button type="submit" className="btn-solid" disabled={saving}>
-          {saving ? "…" : dict.contact.send}
-        </button>
-        <a
-          href={whatsappHref(
-            `${dict.contact.waHello.replace("{name}", form.name || "...")}\n${form.message || dict.contact.waFallback}\nTel: ${form.phone || "-"}\nEmail: ${form.email || "-"}`,
-          )}
-          target="_blank"
-          rel="noreferrer"
-          className="btn-line"
-        >
-          WhatsApp
-        </a>
-        <a
-          href={`mailto:${site.email}?subject=${encodeURIComponent(dict.contact.mailSubject)}&body=${encodeURIComponent(`${form.name}\n${form.phone}\n${form.email}\n\n${form.message}`)}`}
-          className="btn-line"
-        >
-          Email
-        </a>
-      </div>
+      <button type="submit" className="btn-solid" disabled={saving}>
+        {saving ? "…" : dict.contact.send}
+      </button>
     </form>
   );
 }

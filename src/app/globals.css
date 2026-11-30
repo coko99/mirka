@@ -22,6 +22,7 @@
   --color-muted: var(--muted);
   --font-serif: var(--font-cormorant);
   --font-sans: var(--font-outfit);
+  --font-script: var(--font-great-vibes);
 }
 
 html {
@@ -136,9 +137,85 @@ body::before {
   animation: grow-x 5.2s linear forwards;
 }
 
+@keyframes hero-line-1 {
+  0%,
+  5% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  12%,
+  78% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  88%,
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-line-2 {
+  0%,
+  16% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  24%,
+  78% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  88%,
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-line-3 {
+  0%,
+  32% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  40%,
+  78% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  88%,
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+.hero-line {
+  opacity: 0;
+  animation-duration: 8s;
+  animation-timing-function: ease;
+  animation-iteration-count: infinite;
+}
+
+.hero-line-1 {
+  animation-name: hero-line-1;
+}
+
+.hero-line-2 {
+  animation-name: hero-line-2;
+}
+
+.hero-line-3 {
+  animation-name: hero-line-3;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
-  .animate-grow-x {
+  .animate-grow-x,
+  .hero-line {
     animation: none;
+    opacity: 1;
+    transform: none;
   }
 }
